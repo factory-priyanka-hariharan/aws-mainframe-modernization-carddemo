@@ -1,6 +1,6 @@
 #!/bin/bash
 # Check if tunnel is running on the system
-if [ $(ps f | grep -c "2121:") == 1 ]
+if ! pgrep -f "2121:" > /dev/null
 then 
   echo "FTP Tunnel to Ensono not running."
   exit 
@@ -21,13 +21,12 @@ then
 fi 
 
 # extract module name 
-module_name=$(echo $module_path | sed -E 's/^(.+\/)(.+)(\.[a-z]{3,4})$/\2/g')
+module_name=$(echo "$module_path" | sed -E 's/^(.+\/)(.+)(\.[a-z]{3,4})$/\2/g')
 echo "Uploading $module_name"
 
 # Pad spaces to make it mainframe pds member with recln = 80
 # echo $module_path $module_name $PWD
-awk -f scripts/pad.awk $module_path > $module_name.tmp && cp $module_name.tmp $module_path && rm $module_name.tmp
-if [[ $? != 0 ]] 
+if ! { awk -f scripts/pad.awk "$module_path" > "$module_name.tmp" && cp "$module_name.tmp" "$module_path" && rm "$module_name.tmp"; }
 then
   say "awk transformation failed"
   exit

@@ -1,0 +1,9 @@
+# ShellCheck configuration: https://github.com/koalaman/shellcheck/wiki/Directive
+# The scripts in scripts/ are bash and run from the repository root.
+shell=bash
+source-path=SCRIPTDIR
+
+# Optional checks that catch real bugs in these upload/submit scripts.
+enable=avoid-nullary-conditions
+enable=check-unassigned-uppercase
+enable=deprecate-which
