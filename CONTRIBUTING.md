@@ -20,6 +20,14 @@ reported the issue. Please try to include as much information as you can. Detail
 * Anything unusual about your environment or deployment
 
 
+## Linting
+
+Run `scripts/lint.sh` from the repository root before opening a pull request. CI runs the same script on every push and pull request (`.github/workflows/lint.yml`). It checks:
+
+* **Shell scripts** with [ShellCheck](https://www.shellcheck.net/), configured by `.shellcheckrc`.
+* **Fixed-format mainframe source** (COBOL, copybooks, JCL, PROCs, BMS, assembler, control cards) with `scripts/lint_fixed_format.py`. z/OS stores these files as 80-column records, so tabs, records longer than 80 columns, non-ASCII characters, CRLF line endings, invalid COBOL indicator-area characters, and invalid JCL names are reported. Run `python3 scripts/lint_fixed_format.py --list-rules` to see every rule.
+
+
 ## Contributing via Pull Requests
 Contributions via pull requests are much appreciated. Before sending us a pull request, please ensure that:
 

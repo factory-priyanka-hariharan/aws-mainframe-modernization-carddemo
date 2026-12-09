@@ -27,24 +27,24 @@ if [ ! -f "$file_name" ]; then
 fi
 
 # Delete tags
-for git_tag in `git tag`
+for git_tag in $(git tag)
 do
     if [ "$git_tag" != "$app_version" ]; then
-        git tag -d $git_tag > /dev/null 2>&1 
+        git tag -d "$git_tag" > /dev/null 2>&1 
     fi
 done
 
-git tag $app_version > /dev/null 2>&1
+git tag "$app_version" > /dev/null 2>&1
 
-projectversion=`git describe --tags --long`
-revisioncount=`git log --oneline | wc -l | tr -d ' '`
+projectversion=$(git describe --tags --long)
+revisioncount=$(git log --oneline | wc -l | tr -d ' ')
 src_version="$projectversion-$revisioncount"
 date=$(date '+%Y-%m-%d %H:%M:%S %Z')
 version_info="Ver: ${app_name}_${src_version} Date: $date"
 
 base_filename=$(basename -- "$file_name")
 file_extension="${base_filename##*.}"
-file_extension=$(echo $file_extension | tr '[:upper:]' '[:lower:]')
+file_extension=$(echo "$file_extension" | tr '[:upper:]' '[:lower:]')
 
 # Check source code type based on file extension and determine the soruce comment syntax 
 case $file_extension in
@@ -73,30 +73,28 @@ echo ""
 
 # Temp file
 tmp_filename="/tmp/tmp_$base_filename"
-rm -f $tmp_filename
+rm -f "$tmp_filename"
 
 # Check if the file is a DOS file. If so, convert to Unix file
-grep -c $'\r$' $file_name > /dev/null
-
-if [ $? -eq 0 ] ; then
-    cat $file_name | sed 's/\r$//' > $tmp_filename
+if grep -q $'\r$' "$file_name"; then
+    sed 's/\r$//' "$file_name" > "$tmp_filename"
 else
-    cp $file_name $tmp_filename
+    cp "$file_name" "$tmp_filename"
 fi
 
 # Check if the verion number is already available
-grep -c "Ver: ${app_name}_" $file_name > /dev/null 
-
-if [ $? -eq 0 ] ; then
-    cat $file_name | sed "s/Ver:.*$/$version_info/" | sed 's/\r$//' > $tmp_filename
+if grep -q "Ver: ${app_name}_" "$file_name"; then
+    sed "s/Ver:.*$/$version_info/" "$file_name" | sed 's/\r$//' > "$tmp_filename"
 else
-    echo "$src_comment" >> $tmp_filename
-    echo "$src_comment $version_info" >> $tmp_filename
-    echo "$src_comment" >> $tmp_filename
+    {
+        echo "$src_comment"
+        echo "$src_comment $version_info"
+        echo "$src_comment"
+    } >> "$tmp_filename"
 fi
 
-diff $file_name $tmp_filename
-mv $tmp_filename $file_name
+diff "$file_name" "$tmp_filename"
+mv "$tmp_filename" "$file_name"
 echo ""
 
 exit 0
