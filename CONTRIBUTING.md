@@ -40,6 +40,13 @@ GitHub provides additional document on [forking a repository](https://help.githu
 [creating a pull request](https://help.github.com/articles/creating-a-pull-request/).
 
 
+## Linting
+
+Run both linters locally before opening a pull request. The `Lint` GitHub Actions workflow runs them on every push and pull request.
+
+* **Shell scripts**: `shellcheck scripts/*.sh` (configured in `.shellcheckrc`).
+* **COBOL, copybooks, JCL, and BMS**: `python3 scripts/lint-fixed-format.py` (Python 3.9+, standard library only). It enforces the 80-column fixed record layout that `scripts/upld_module.sh` uploads to the mainframe: no tabs, LF line endings, at most 80 columns, a valid COBOL indicator in column 7, valid JCL record starts, and ASCII-only text. Run it with `--fix` to expand tabs and convert CRLF line endings automatically. The rule list is at the top of the script.
+
 ## Finding contributions to work on
 Looking at the existing issues is a great way to find something to contribute on. As our projects, by default, use the default GitHub issue labels (enhancement/bug/duplicate/help wanted/invalid/question/wontfix), looking at any 'help wanted' issues is a great place to start.
 

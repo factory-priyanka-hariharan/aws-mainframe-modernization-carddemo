@@ -1,0 +1,8 @@
+# ShellCheck configuration for scripts/*.sh (https://www.shellcheck.net/wiki/)
+# Every script targets bash; this covers files without a shebang too.
+shell=bash
+
+# Optional checks that catch real bugs in this kind of script.
+enable=avoid-nullary-conditions
+enable=check-unassigned-uppercase
+enable=deprecate-which

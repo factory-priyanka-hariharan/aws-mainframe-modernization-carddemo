@@ -1,7 +1,7 @@
 #!/bin/bash
 # Check if tunnel is running on the system
-if [ $(ps f | grep -c "2121:") == 1 ]
-then 
+if ! pgrep -f "2121:" > /dev/null
+then
   echo "FTP Tunnel to Ensono not running."
   exit 
 fi
@@ -49,4 +49,4 @@ put jcl/DUSRSECJ.jcl
 !echo "Job 11: Open files in CICS   "
 put jcl/OPENFIL.jcl
 bye
-EOF  
+EOF
